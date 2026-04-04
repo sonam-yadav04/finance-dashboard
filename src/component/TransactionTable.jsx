@@ -1,92 +1,119 @@
-import React, { useState } from "react";
-import "../app.css";
-import transactionsData from "../MockData";
+import React, { useContext } from "react";
+import { FinanceContext } from "../context/financeContext";
 
-const TransactionTable = ({ role }) => {
-  const [search, setSearch] = useState("");
-  const [filterType, setFilterType] = useState("all");
+const TransactionTable = () => {
+  const { state, dispatch } = useContext(FinanceContext);
+  const { transactions, filters, role } = state;
 
-  const filteredTransactions = transactionsData.filter((t) => {
-    const matchesSearch = t.category
-      .toLowerCase()
-      .includes(search.toLowerCase());
-    const matchesType = filterType === "all" ? true : t.type === filterType;
-    return matchesSearch && matchesType;
+  const filteredTransactions = transactions.filter((t) => {
+    const matchSearch = t.category.toLowerCase().includes(filters.search.toLowerCase());
+    const matchType = filters.type === "all" ? true : t.type === filters.type;
+    return matchSearch && matchType;
   });
 
   return (
     <div className="transactions">
-      {/* Section Header */}
-      <div className="transactions__header">
-        <h2 className="transactions__title">Transactions</h2>
-      </div>
-
-      {/* Controls */}
-      <div className="transactions__controls">
-        <input
-          className="transactions__search"
-          type="text"
-          placeholder="Search by category..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
+      <div className="dashboard__topbar">
         <select
-          className="transactions__filter"
-          value={filterType}
-          onChange={(e) => setFilterType(e.target.value)}
+          className="dashboard__role-select"
+          value={role}
+          onChange={(e) => dispatch({
+            type:"SET_ROLE",
+            payload:e.target.value
+          })}
         >
-          <option value="all">All</option>
-          <option value="income">Income</option>
-          <option value="expense">Expense</option>
+          <option value="viewer">Viewer</option>
+          <option value="admin">Admin</option>
         </select>
-
-        {role === "admin" && (
-          <button className="transactions__add-btn">+ Add Transaction</button>
-        )}
       </div>
+      <div className="transactions__inner">
 
-      {/* Table */}
-      <div className="transactions__table-wrapper">
-        <table className="transactions__table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Amount</th>
-              <th>Category</th>
-              <th>Type</th>
-              {role === "admin" && <th>Action</th>}
-            </tr>
-          </thead>
+        <h2 className="transactions__heading">Transactions</h2>
 
-          <tbody>
-            {filteredTransactions.map((t) => (
-              <tr key={t.id}>
-                <td>{t.date}</td>
-                <td className={`amount--${t.type}`}>₹{t.amount}</td>
-                <td>{t.category}</td>
-                <td>
-                  <span className={`transaction-badge transaction-badge--${t.type}`}>
-                    {t.type}
-                  </span>
-                </td>
+        <div className="transactions__filters">
+          <input
+            type="text"
+            className="transactions__search"
+            placeholder="Search by category..."
+            value={filters.search}
+            onChange={(e) => dispatch({
+              type: "SET_FILTER",
+              payload: { search: e.target.value }
+            })}
+          />
 
-                {role === "admin" && (
-                  <td>
-                    <div className="transactions__action-cell">
-                      <button className="btn-edit">Edit</button>
-                      <button className="btn-delete">Delete</button>
-                    </div>
-                  </td>
-                )}
+          <select
+            className="transactions__type-select"
+            value={filters.type}
+            onChange={(e) => dispatch({
+              type: "SET_FILTER",
+              payload: { type: e.target.value }
+            })}
+          >
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          {role === "admin" && (
+            <button
+              className="btn btn--primary"
+              onClick={() => dispatch({ type: "ADD_TRANSACTION" })}
+            >
+              + Add Transaction
+            </button>
+          )}
+        </div>
+
+        <div className="transactions__table-wrapper">
+          <table className="transactions__table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Type</th>
+                {role === "admin" && <th>Action</th>}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
 
-        {filteredTransactions.length === 0 && (
-          <p className="transactions__empty">No transactions found</p>
-        )}
+            <tbody>
+              {filteredTransactions.map((t) => (
+                <tr key={t.id}>
+                  <td>{t.date}</td>
+                  <td className={t.type === "income" ? "text-income" : "text-expense"}>
+                    ₹{t.amount}
+                  </td>
+                  <td>{t.category}</td>
+                  <td>
+                    <span className={`badge ${t.type === "income" ? "badge--income" : "badge--expense"}`}>
+                      {t.type}
+                    </span>
+                  </td>
+
+                  {role === "admin" && (
+                    <td>
+                      <div className="transactions__action-cell">
+                        <button className="btn btn--outline-primary btn--sm">Edit</button>
+                        <button
+                          className="btn btn--outline-danger btn--sm"
+                          onClick={() => dispatch({ type: "DELETE_TRANSACTION", payload: t.id })}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {filteredTransactions.length === 0 && (
+            <p className="transactions__empty">No transactions found</p>
+          )}
+        </div>
+
       </div>
     </div>
   );

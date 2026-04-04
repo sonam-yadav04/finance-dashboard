@@ -1,6 +1,6 @@
 import React from "react";
 
-const transactions = [
+const mockTransactions = [
   {
     id: 1,
     date: "2026-03-01",
@@ -52,4 +52,4 @@ const transactions = [
   }
 ];
 
-export default transactions;
+export default mockTransactions;

@@ -1,18 +1,20 @@
-import React from "react";
+import React,{useContext} from "react";
+import "../finance.css"
+import { FinanceContext } from "../context/financeContext";
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid,
   PieChart, Pie, Cell, Legend
 } from "recharts";
 
-const Charts = ({ transactions }) => {
-
-  // 📊 Line Chart Data (date vs amount)
+const Charts = () => {
+  const {state,dispatch} = useContext(FinanceContext)
+  const {transactions } = state;
   const lineData = transactions.map((t) => ({
     date: t.date,
     amount: t.type === "income" ? t.amount : -t.amount
   }));
 
-  // 🥧 Pie Chart Data (category-wise expenses)
+
   const categoryMap = {};
 
   transactions.forEach((t) => {
@@ -30,10 +32,9 @@ const Charts = ({ transactions }) => {
   const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
   return (
-    <div style={{ display: "flex", gap: "50px", marginTop: "30px" }}>
+    <div  className="charts">
 
-      {/* 📈 Line Chart */}
-      <div>
+      <div className="charts__section">
         <h3>Balance Trend</h3>
         <LineChart width={400} height={300} data={lineData}>
           <CartesianGrid strokeDasharray="3 3" />
@@ -44,8 +45,8 @@ const Charts = ({ transactions }) => {
         </LineChart>
       </div>
 
-      {/* 🥧 Pie Chart */}
-      <div>
+     
+      <div className="charts__section">
         <h3>Spending Breakdown</h3>
         <PieChart width={400} height={300}>
           <Pie

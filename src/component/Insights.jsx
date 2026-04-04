@@ -1,5 +1,4 @@
 import React from "react";
-import "../app.css";
 
 const Insights = ({ transactions }) => {
   const totalTransactions = transactions.length;
@@ -8,8 +7,7 @@ const Insights = ({ transactions }) => {
   const categoryTotals = {};
   transactions.forEach((t) => {
     if (t.type === "expense") {
-      categoryTotals[t.category] =
-        (categoryTotals[t.category] || 0) + t.amount;
+      categoryTotals[t.category] = (categoryTotals[t.category] || 0) + t.amount;
     }
   });
 
@@ -25,26 +23,26 @@ const Insights = ({ transactions }) => {
   return (
     <div className="insights">
       <h3 className="insights__title">Insights</h3>
+      <div className="insights__cards">
 
-      <div className="insights__grid">
-
-        <div className="insight-card insight-card--total">
-          <span className="insight-card__icon">📊</span>
-          <p className="insight-card__label">Total Transactions</p>
-          <h4 className="insight-card__value">{totalTransactions}</h4>
+        {/* ✅ modifier on the card itself, no extra wrapper div */}
+        <div className="card insight-card card--cyan">
+          <span className="card__icon">📊</span>
+          <p className="card__label">Total Transactions</p>
+          <h4 className="card__value">{totalTransactions}</h4>
         </div>
 
-        <div className="insight-card insight-card--category">
-          <span className="insight-card__icon">🏆</span>
-          <p className="insight-card__label">Highest Spending Category</p>
-          <h4 className="insight-card__value">{highestCategory}</h4>
+        <div className="card insight-card card--amber">
+          <span className="card__icon">🏆</span>
+          <p className="card__label">Highest Spending Category</p>
+          <h4 className="card__value">{highestCategory}</h4>
           <p className="insight-card__sub">₹{highestAmount}</p>
         </div>
 
-        <div className="insight-card insight-card--expense">
-          <span className="insight-card__icon">📉</span>
-          <p className="insight-card__label">Expense Count</p>
-          <h4 className="insight-card__value">{expenseCount}</h4>
+        <div className="card insight-card card--magenta">
+          <span className="card__icon">📉</span>
+          <p className="card__label">Expense Count</p>
+          <h4 className="card__value">{expenseCount}</h4>
         </div>
 
       </div>

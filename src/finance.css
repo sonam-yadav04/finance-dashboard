@@ -424,19 +424,18 @@ body::after {
   text-shadow: 0 0 2px rgba(255,184,0,0.3);
 }
 
-/* ---- Summary Card Specific (flex layout) ---- */
+
 .summary-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-/* ---- Insight Card Specific (text-center) ---- */
+
 .insight-card {
   text-align: center;
 }
 
-/* ---- Dashboard Actions ---- */
 .dashboard__actions {
   display: flex;
   justify-content: flex-end;
@@ -444,9 +443,7 @@ body::after {
   margin-bottom: 48px;
 }
 
-/* =====================
-   BUTTONS
-   ===================== */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -467,7 +464,7 @@ body::after {
   overflow: hidden;
 }
 
-/* Sweep effect */
+
 .btn::before {
   content: '';
   position: absolute;
@@ -482,14 +479,14 @@ body::after {
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(1px); }
 
-/* Button Size Variants */
+
 .btn--sm {
   padding: 5px 14px;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
 }
 
-/* Button Style Variants */
+
 .btn--primary {
   background: linear-gradient(135deg, var(--cyan-dim), var(--cyan));
   color: var(--black);
@@ -530,9 +527,6 @@ body::after {
   color: #fff;
 }
 
-/* =====================
-   TRANSACTION TABLE
-   ===================== */
 .transactions {
   background-color: var(--black);
   color: var(--white);
@@ -572,7 +566,7 @@ body::after {
   border-radius: 2px;
 }
 
-/* ---- Filter Bar ---- */
+
 .transactions__filters {
   display: flex;
   flex-wrap: wrap;
@@ -588,7 +582,6 @@ body::after {
   overflow: hidden;
 }
 
-/* Animated top line */
 .transactions__filters::before {
   content: '';
   position: absolute;

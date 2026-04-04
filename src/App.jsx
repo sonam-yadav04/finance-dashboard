@@ -1,9 +1,8 @@
-import "./app.css";
+
 import React, { useState } from "react";
 import TransactionTable from "./component/TransactionTable";
 import Dashboard from "./Dashboard";
-import transactions from "./MockData";
-import Insights from "./component/Insights";
+import "./finance.css";
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -17,9 +16,9 @@ function App() {
       <Routes>
         <Route 
                path="/" 
-              element={<Dashboard role={role} setRole={setRole} />} 
+              element={<Dashboard role={role}  />} 
             />
-        <Route path="/transactions" element={<TransactionTable role={role} />} />
+        <Route path="/transactions" element={<TransactionTable role={role} setRole={setRole} />} />
        
       </Routes>
     </Router>
