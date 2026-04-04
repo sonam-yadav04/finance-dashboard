@@ -2,7 +2,7 @@ import {createContext,useReducer} from 'react';
 import FinanceReducer from './FinanceReducer';
 import {initialState} from './initialState';
 import mockTransactions from '../MockData';
-export const  FinanceContext = createContext();
+ export const  FinanceContext = createContext();
 
 export const FinanceProvider = ({children})=>{
 

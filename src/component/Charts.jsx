@@ -1,6 +1,6 @@
 import React,{useContext} from "react";
 import "../finance.css"
-import { FinanceContext } from "../context/financeContext";
+import { FinanceContext } from "../context/FinanceContext";
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid,
   PieChart, Pie, Cell, Legend

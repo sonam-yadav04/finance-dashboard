@@ -1,5 +1,5 @@
 import React,{useContext} from 'react';
-import { FinanceContext } from './context/financeContext';
+import { FinanceContext } from './context/FinanceContext';
 import { IndianRupee } from 'lucide-react';
 import Insights from "./component/Insights";
 import Charts from "./component/Charts";

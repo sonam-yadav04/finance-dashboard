@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { FinanceContext } from "../context/financeContext";
+import { FinanceContext } from "../context/FinanceContext";
 
 const TransactionTable = () => {
   const { state, dispatch } = useContext(FinanceContext);
